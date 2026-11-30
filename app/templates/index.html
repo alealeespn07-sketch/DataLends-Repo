@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link rel="icon" type="image/x-icon" href="/app/static/images/DatalendsIco.ico">
 <title>DataLends</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +17,7 @@
         <div class="brand-mark"><img src="/static/images/DatalendsIco.png" alt="Logo-img" width="100%"></div>
         <div><div class="brand-name">DataLends</div><div class="brand-subtitle">Análisis simple</div></div>
     </div>
+
     <div class="sidebar-block">
         <div class="sidebar-label">Fuentes de datos</div>
         <label class="upload-box" for="file-input">
@@ -26,10 +26,14 @@
         </label>
         <input id="file-input" type="file" accept=".csv,.xlsx" hidden>
     </div>
+
     <div class="sidebar-block">
-        <div class="sidebar-heading"><div class="sidebar-label">Mis datasets</div></div>
+        <div class="sidebar-heading">
+            <div class="sidebar-label">Mis datasets</div>
+        </div>
         <div id="dataset-list" class="dataset-list"></div>
     </div>
+
     <div class="sidebar-block grow">
         <div class="sidebar-heading">
             <div class="sidebar-label">Mis dashboards</div>
@@ -37,17 +41,25 @@
         </div>
         <div id="dashboard-list" class="dataset-list"></div>
     </div>
-    <div class="sidebar-footer"><b>DataLends</b></div>
+
+    <div class="sidebar-footer">DataLends</div>
 </aside>
 
 <main class="main-content">
 <header class="topbar">
     <button id="menu-toggle" class="mobile-menu" aria-label="Abrir menú">☰</button>
-    <div class="topbar-title"><div class="eyebrow">Espacio de trabajo</div><h1 id="page-title">DataLends</h1></div>
+
+    <div class="topbar-title">
+        <div class="eyebrow">Espacio de trabajo</div>
+        <h1 id="page-title">DataLends</h1>
+    </div>
+
     <div id="dashboard-actions" class="topbar-actions hidden">
+        <button id="export-pdf" class="button primary">Exportar PDF</button>
         <button id="rename-dashboard" class="button secondary">Renombrar</button>
         <button id="delete-dashboard" class="button danger">Eliminar</button>
     </div>
+
     <span id="status" class="status">Iniciando...</span>
 </header>
 
@@ -67,6 +79,7 @@
                 <h2 id="dataset-name">Dataset</h2>
                 <p id="dataset-file"></p>
             </div>
+
             <div class="dataset-actions">
                 <button id="create-dashboard-main" class="button primary">Crear dashboard</button>
                 <button id="rename-dataset" class="button secondary">Renombrar dataset</button>
@@ -75,41 +88,162 @@
         </div>
 
         <div class="stats-grid">
-            <div class="info-card"><span>Registros</span><strong id="stat-rows">0</strong></div>
-            <div class="info-card"><span>Columnas</span><strong id="stat-columns">0</strong></div>
-            <div class="info-card"><span>Numéricas</span><strong id="stat-numeric">0</strong></div>
+            <div class="info-card">
+                <span>Registros</span>
+                <strong id="stat-rows">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Columnas</span>
+                <strong id="stat-columns">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Numéricas</span>
+                <strong id="stat-numeric">0</strong>
+            </div>
         </div>
 
         <div class="content-grid">
             <div class="panel">
-                <div class="panel-head"><div><h3>Columnas detectadas</h3><span>Tipos identificados</span></div></div>
+                <div class="panel-head">
+                    <div>
+                        <h3>Columnas detectadas</h3>
+                        <span>Tipos identificados</span>
+                    </div>
+                </div>
                 <div id="column-list" class="column-list"></div>
             </div>
+
             <div class="panel">
-                <div class="panel-head"><div><h3>Estado del sistema</h3><span>Conexión actual</span></div></div>
+                <div class="panel-head">
+                    <div>
+                        <h3>Estado del sistema</h3>
+                        <span>Conexión actual</span>
+                    </div>
+                </div>
                 <div id="system-info" class="system-info">Consultando...</div>
             </div>
         </div>
 
         <div class="panel">
-            <div class="panel-head"><div><h3>Vista previa</h3><span>Primeros 15 registros</span></div></div>
+            <div class="panel-head">
+                <div>
+                    <h3>Vista previa</h3>
+                    <span>Primeros 15 registros</span>
+                </div>
+            </div>
             <div id="preview-container" class="table-scroll"></div>
         </div>
 
         <div id="dashboard-content" class="hidden">
+
             <div class="section-head">
                 <div class="eyebrow">Dashboard guardado</div>
                 <h2 id="dashboard-name">Mi dashboard</h2>
                 <p class="muted">Agrega varias visualizaciones y configura cada una por separado.</p>
             </div>
 
+            <!-- Editor de KPI -->
             <div class="panel">
                 <div class="panel-head">
-                    <div><h3 id="editor-heading">Nueva visualización</h3><span id="editor-help">Configura un gráfico o una tabla dinámica.</span></div>
+                    <div>
+                        <h3 id="kpi-editor-heading">Nuevo indicador KPI</h3>
+                        <span>Configura una cifra importante para este dashboard.</span>
+                    </div>
                 </div>
+
+                <div class="form-grid kpi-form-grid">
+                    <label>
+                        <span>Nombre del indicador</span>
+                        <input
+                            id="kpi-title"
+                            type="text"
+                            maxlength="100"
+                            placeholder="Ej. Ventas totales"
+                        >
+                    </label>
+
+                    <label>
+                        <span>Columna</span>
+                        <select id="kpi-field"></select>
+                    </label>
+
+                    <label>
+                        <span>Operación</span>
+                        <select id="kpi-aggregation">
+                            <option value="sum">Suma</option>
+                            <option value="average">Promedio</option>
+                            <option value="count">Conteo de valores</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="panel-footer">
+                    <span id="kpi-editor-message" class="hint">
+                        Puedes agregar varios indicadores al mismo dashboard.
+                    </span>
+
+                    <div class="editor-buttons">
+                        <button
+                            id="cancel-kpi-edit"
+                            class="button secondary hidden"
+                            type="button"
+                        >
+                            Cancelar edición
+                        </button>
+
+                        <button
+                            id="save-kpi"
+                            class="button primary"
+                            type="button"
+                        >
+                            Agregar indicador
+                        </button>
+                    </div>
+                </div>
+
+                <div id="kpi-editor-error" class="editor-error hidden"></div>
+            </div>
+
+            <!-- Visualización de KPI -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Indicadores KPI</h3>
+                        <span>Resumen numérico del dataset</span>
+                    </div>
+                </div>
+
+                <div id="kpi-grid" class="kpi-grid">
+                    <div class="chart-empty">
+                        Agrega un indicador para comenzar.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor de visualizaciones -->
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3 id="editor-heading">Nueva visualización</h3>
+                        <span id="editor-help">Configura un gráfico o una tabla dinámica.</span>
+                    </div>
+                </div>
+
                 <div class="form-grid">
-                    <label><span>Nombre</span><input id="visual-title" type="text" maxlength="100" placeholder="Ej. Ventas por modelo"></label>
-                    <label><span>Tipo de visualización</span>
+                    <label>
+                        <span>Nombre</span>
+                        <input
+                            id="visual-title"
+                            type="text"
+                            maxlength="100"
+                            placeholder="Ej. Ventas por modelo"
+                        >
+                    </label>
+
+                    <label>
+                        <span>Tipo de visualización</span>
                         <select id="chart-type">
                             <option value="bar">Barras</option>
                             <option value="line">Líneas</option>
@@ -117,9 +251,19 @@
                             <option value="pivot">Tabla dinámica</option>
                         </select>
                     </label>
-                    <label class="chart-field"><span>Agrupar por</span><select id="x-field"></select></label>
-                    <label class="chart-field"><span>Columna numérica</span><select id="y-field"></select></label>
-                    <label class="chart-field"><span>Operación</span>
+
+                    <label class="chart-field">
+                        <span>Agrupar por</span>
+                        <select id="x-field"></select>
+                    </label>
+
+                    <label class="chart-field">
+                        <span>Columna numérica</span>
+                        <select id="y-field"></select>
+                    </label>
+
+                    <label class="chart-field">
+                        <span>Operación</span>
                         <select id="aggregation">
                             <option value="sum">Suma</option>
                             <option value="average">Promedio</option>
@@ -129,26 +273,61 @@
                 </div>
 
                 <div id="pivot-fields" class="form-grid hidden">
-                    <label><span>Filas</span><select id="pivot-rows" multiple size="5"></select></label>
-                    <label><span>Columnas (opcional)</span><select id="pivot-columns" multiple size="5"></select><small>Déjalo vacío para crear la tabla sin columnas.</small></label>
-                    <label><span>Valores</span><select id="pivot-values" multiple size="5"></select></label>
+                    <label>
+                        <span>Filas</span>
+                        <select id="pivot-rows" multiple size="5"></select>
+                    </label>
+
+                    <label>
+                        <span>Columnas (opcional)</span>
+                        <select id="pivot-columns" multiple size="5"></select>
+                        <small>Déjalo vacío para crear la tabla sin columnas.</small>
+                    </label>
+
+                    <label>
+                        <span>Valores</span>
+                        <select id="pivot-values" multiple size="5"></select>
+                    </label>
                 </div>
+
                 <div id="pivot-operations" class="pivot-operations hidden"></div>
 
                 <div class="panel-footer">
-                    <span id="editor-message" class="hint">Cada visualización se guarda por separado.</span>
+                    <span id="editor-message" class="hint">
+                        Cada visualización se guarda por separado.
+                    </span>
+
                     <div class="editor-buttons">
-                        <button id="cancel-edit" class="button secondary hidden" type="button">Cancelar edición</button>
-                        <button id="save-generate" class="button primary">Agregar visualización</button>
+                        <button
+                            id="cancel-edit"
+                            class="button secondary hidden"
+                            type="button"
+                        >
+                            Cancelar edición
+                        </button>
+
+                        <button id="save-generate" class="button primary">
+                            Agregar visualización
+                        </button>
                     </div>
                 </div>
+
                 <div id="editor-error" class="editor-error hidden"></div>
             </div>
 
+            <!-- Visualizaciones guardadas -->
             <div class="panel">
-                <div class="panel-head"><div><h3>Visualizaciones del dashboard</h3><span>Gráficos y tablas guardados</span></div></div>
+                <div class="panel-head">
+                    <div>
+                        <h3>Visualizaciones del dashboard</h3>
+                        <span>Gráficos y tablas guardados</span>
+                    </div>
+                </div>
+
                 <div id="chart-grid" class="visualization-grid">
-                    <div id="chart-empty" class="chart-empty">Agrega una visualización para comenzar.</div>
+                    <div id="chart-empty" class="chart-empty">
+                        Agrega una visualización para comenzar.
+                    </div>
                 </div>
             </div>
         </div>
@@ -156,6 +335,7 @@
 </section>
 </main>
 </div>
+
 <script src="{{ url_for('static',filename='js/app.js') }}"></script>
 </body>
 </html>
