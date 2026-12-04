@@ -4,3 +4,4 @@ __pycache__/
 instance/datalends.db
 instance/uploads/*
 !instance/uploads/.gitkeep
+.env
